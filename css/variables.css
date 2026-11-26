@@ -4,11 +4,11 @@
        Brand
     ========================== */
 
-    --primary: #6c63ff;
-    --primary-dark: #564ee8;
-    --primary-light: #f1efff;
+    --primary: #4374D9;
+    --primary-dark: #3158AC;
+    --primary-light: #EFF5FF;
 
-    --accent: #8b7cff;
+    --accent: #6799FF;
 
     /* ==========================
        Status
@@ -20,8 +20,8 @@
     --warning: #ff9800;
     --warning-bg: #fff4df;
 
-    --development: #5c7cff;
-    --development-bg: #edf2ff;
+    --development: #4B70C8;
+    --development-bg: #EFF5FF;
 
     /* ==========================
        Background
@@ -29,7 +29,7 @@
 
     --background: #f6f8fc;
     --surface: #ffffff;
-    --surface-hover: #fbfbff;
+    --surface-hover: #F8FAFF;
 
     /* ==========================
        Text

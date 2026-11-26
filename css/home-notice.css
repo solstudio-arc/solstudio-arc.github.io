@@ -1,0 +1,23 @@
+#home-notice::backdrop {
+    background: rgba(20, 24, 36, .48);
+}
+
+.notice-button {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.notice-button:hover {
+    background: var(--primary-light);
+}
+
+#home-notice-preview {
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

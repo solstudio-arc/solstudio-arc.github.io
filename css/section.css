@@ -72,7 +72,7 @@
     background:linear-gradient(
         180deg,
         var(--primary),
-        #9c96ff
+        #6799FF
     );
 }
 
@@ -84,7 +84,7 @@
     right:-80px;
     bottom:-120px;
     border-radius:50%;
-    background:rgba(108,99,255,.05);
+    background:rgba(67, 116, 217,.05);
 }
 
 .about-card p{
@@ -134,7 +134,7 @@
     background:linear-gradient(
         90deg,
         var(--primary),
-        #9b92ff
+        #6799FF
     );
 }
 

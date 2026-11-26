@@ -11,6 +11,7 @@
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 
     <link rel="stylesheet" href="css/style.css?v=20260826-1">
+    <link rel="stylesheet" href="css/home-notice.css">
 </head>
 <body>
     <header class="navbar">
@@ -277,6 +278,19 @@
         </footer>
     </main>
 
+    <dialog id="home-notice" aria-labelledby="home-notice-title" aria-describedby="home-notice-summary"
+        style="margin:auto; width:min(440px, calc(100% - 32px)); padding:24px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text);">
+        <span class="section-label">Notice</span>
+        <h2 id="home-notice-title"></h2>
+        <p id="home-notice-summary" style="white-space:pre-wrap; margin:12px 0 20px;"></p>
+        <p id="home-notice-preview" hidden></p>
+        <a id="home-notice-link" href="patch-notes.html#notice" style="color:var(--primary-dark); font-weight:700;">자세히 보기</a>
+        <form method="dialog" style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:20px;">
+            <button class="notice-button" value="today">오늘 하루 보지 않기</button>
+            <button class="notice-button" value="close" autofocus>닫기</button>
+        </form>
+    </dialog>
     <script src="js/main.js?v=20260826-1"></script>
+    <script src="js/home-notice.js"></script>
 </body>
 </html>

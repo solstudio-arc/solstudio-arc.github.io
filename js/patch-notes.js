@@ -1,5 +1,6 @@
 const patchList = document.querySelector("#patch-list");
 const patchFilters = document.querySelector("#patch-filters");
+const noticeId = "notice";
 
 function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
@@ -21,7 +22,9 @@ function getChangeChildren(change) {
 }
 
 function getPublishedNotes(app) {
-    return (app.notes || []).filter(note => note.draft !== true);
+    return (app.notes || []).filter(note =>
+        note.draft !== true && (getNoteType(note) === "notice") === (app.id === noticeId)
+    );
 }
 
 function getNoteType(note) {
@@ -85,10 +88,15 @@ function renderFilters(apps, activeId, onSelect) {
 }
 
 function createPatchCard(app, note) {
+    const isNotice = getNoteType(note) === "notice";
     const specialNote = getSpecialNoteMeta(note);
     const card = createElement("article", specialNote ? `patch-card ${specialNote.className}` : "patch-card");
 
-    if (app.icon) {
+    if (isNotice) {
+        const spacer = createElement("div", "");
+        spacer.setAttribute("aria-hidden", "true");
+        card.appendChild(spacer);
+    } else if (app.icon) {
         const icon = document.createElement("img");
         icon.className = "patch-icon";
         icon.src = app.icon;
@@ -103,14 +111,18 @@ function createPatchCard(app, note) {
     const content = createElement("div", "patch-content");
 
     const meta = createElement("div", "patch-meta");
-    meta.appendChild(createElement("span", "patch-chip", specialNote ? specialNote.chip : note.version));
+    const badge = isNotice ? "Notice" : specialNote?.chip || note.version;
+    meta.appendChild(createElement("span", "patch-chip", badge));
     meta.appendChild(createElement("span", "patch-chip", note.date));
     content.appendChild(meta);
 
     content.appendChild(createElement("h2", "", app.name));
     content.appendChild(createElement("h3", "", note.title));
 
-    if (specialNote) {
+    if (isNotice) {
+        content.appendChild(createElement("p", "notice-text", note.summary));
+        content.appendChild(createNoticeBody(note.changes));
+    } else if (specialNote) {
         const body = createElement("div", "creator-note-body");
         const paragraphs = (note.summary || "")
             .split(/\n{2,}/)
@@ -133,9 +145,23 @@ function createPatchCard(app, note) {
         content.appendChild(createChangeList(note.changes));
     }
 
-    card.id = app.id;
+    card.id = isNotice ? `notice-${note.date}` : app.id;
     card.appendChild(content);
     return card;
+}
+
+function createNoticeBody(changes) {
+    const body = createElement("div", "creator-note-body");
+    for (const change of changes || []) {
+        body.appendChild(createElement("p", "notice-text", getChangeText(change)));
+        const children = getChangeChildren(change);
+        if (children.length) {
+            const group = createNoticeBody(children);
+            group.classList.add("notice-group");
+            body.appendChild(group);
+        }
+    }
+    return body;
 }
 
 function getNoteTimestamp(note) {
@@ -176,7 +202,8 @@ async function initPatchNotes() {
 
         const data = await response.json();
         const apps = data.apps || [];
-        let activeId = getInitialFilter(apps);
+        const filterApps = apps.filter(app => app.id !== noticeId);
+        let activeId = getInitialFilter(filterApps);
 
         const selectFilter = id => {
             activeId = id;
@@ -185,12 +212,16 @@ async function initPatchNotes() {
             } else {
                 history.replaceState(null, "", `#${id}`);
             }
-            renderFilters(apps, activeId, selectFilter);
+            renderFilters(filterApps, activeId, selectFilter);
             renderPatchNotes(apps, activeId);
         };
 
-        renderFilters(apps, activeId, selectFilter);
+        renderFilters(filterApps, activeId, selectFilter);
         renderPatchNotes(apps, activeId);
+        const noticeAnchor = window.location.hash.slice(1);
+        if (noticeAnchor.startsWith("notice-")) {
+            document.getElementById(noticeAnchor)?.scrollIntoView();
+        }
     } catch (error) {
         console.error(error);
         const message = window.location.protocol === "file:"

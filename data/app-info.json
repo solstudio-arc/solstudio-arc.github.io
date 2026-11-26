@@ -96,8 +96,8 @@
       "id": "ticket-book",
       "name": "티켓북 - 나의 문화 생활 기록",
       "category": "Lifestyle",
-      "status": "Develop",
-      "date": "2026.11",
+      "status": "Test",
+      "date": "2027.01",
       "description": [
         "공연/전시/영화 등 여러 가지 활동 이미지를 티켓 프레임으로 정리하는 나만의 문화 생활 기록앱"
       ],

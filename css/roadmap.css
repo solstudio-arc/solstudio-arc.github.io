@@ -27,7 +27,7 @@
 
 .roadmap-item:hover{
     transform:translateY(-2px);
-    border-color:rgba(108,99,255,.25);
+    border-color:rgba(67, 116, 217,.25);
     box-shadow:var(--shadow-sm);
 }
 
@@ -92,14 +92,14 @@
     font-weight:800;
     line-height:1;
     background:var(--primary-light);
-    border:1px solid #e5e1ff;
+    border:1px solid #DEE9FF;
     border-radius:999px;
 }
 
 .roadmap-chip.done{
-    color:#2f7a53;
-    background:#e9f8ef;
-    border-color:#c9ecd6;
+    color:var(--primary-dark);
+    background:#DEE9FF;
+    border-color:#C6D8FF;
 }
 
 .roadmap-track{
@@ -115,12 +115,12 @@
     inset:0 auto 0 0;
     width:var(--progress, 50%);
     min-width:10px;
-    background:linear-gradient(90deg, var(--primary), #9e95ff);
+    background:linear-gradient(90deg, var(--primary), #6B66FF);
     border-radius:inherit;
 }
 
 .roadmap-progress.done{
-    background:linear-gradient(90deg, #43b06c, #9cdcae);
+    background:linear-gradient(90deg, var(--primary), var(--accent));
 }
 
 .roadmap-empty{
