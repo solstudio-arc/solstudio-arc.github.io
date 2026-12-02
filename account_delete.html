@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/privacy.css?v=20261006-1">
+  <link rel="stylesheet" href="css/privacy.css?v=20261127-2">
 </head>
 
 <body>
@@ -16,21 +16,23 @@
     <header class="policy-hero">
       <a class="studio-kicker" href="index.html">SoL Studio</a>
 
-      <div class="app-kicker">
+      <div id="account-delete-kicker" class="app-kicker" hidden>
         <img id="account-delete-icon" class="app-icon" src="" alt="">
-        <span id="account-delete-name">계정 삭제 안내</span>
+        <span id="account-delete-name"></span>
       </div>
 
       <div>
         <h1>계정 삭제 안내</h1>
-        <p id="account-delete-summary" class="policy-summary"></p>
+        <p id="account-delete-summary" class="policy-summary">계정 삭제 안내를 불러오는 중입니다.</p>
       </div>
 
     </header>
 
-    <article id="account-delete-card" class="policy-card account-delete-card"></article>
+    <article id="account-delete-card" class="policy-card policy-document-card"></article>
   </main>
 
-  <script src="js/account-delete.js?v=20261006-7"></script>
+  <script src="js/policy-text.js?v=3"></script>
+  <script src="js/account-delete-data.js?v=1"></script>
+  <script src="js/account-delete.js?v=20261127-1"></script>
 </body>
 </html>

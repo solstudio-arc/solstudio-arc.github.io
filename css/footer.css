@@ -16,6 +16,11 @@ footer a{
     transition:var(--transition);
 }
 
+.footer-separator{
+    margin-inline:10px;
+    color:var(--text-light);
+}
+
 footer a:hover{
     color:var(--primary-dark);
 }

@@ -1,17 +1,13 @@
 async function initPrivacyList() {
     const list = document.querySelector("#privacy-app-list");
+    if (!list) return;
 
     try {
-        const response = await fetch("data/app-privacy.json", { cache: "no-store" });
-        if (!response.ok) {
-            throw new Error(`Failed to load app-privacy.json: ${response.status}`);
-        }
-
-        const data = await response.json();
-        const links = (data.apps || []).map(app => {
+        const apps = await loadPrivacyPolicies();
+        const links = apps.map(app => {
             const link = document.createElement("a");
             link.className = "app-policy-link";
-            link.href = `privacy_app.html?id=${encodeURIComponent(app.id)}`;
+            link.href = `privacy.html?id=${encodeURIComponent(app.id)}`;
 
             const icon = document.createElement("img");
             icon.src = app.icon;
@@ -28,11 +24,11 @@ async function initPrivacyList() {
         if (links.length) {
             list.replaceChildren(...links);
         } else {
-            list.textContent = "등록된 앱별 개인정보처리방침이 없습니다.";
+            list.textContent = "등록된 앱별 정책이 없습니다.";
         }
     } catch (error) {
         console.error(error);
-        list.textContent = "앱별 개인정보처리방침을 불러오지 못했습니다.";
+        list.textContent = "앱별 정책을 불러오지 못했습니다.";
     }
 }
 

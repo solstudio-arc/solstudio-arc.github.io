@@ -19,24 +19,38 @@ function renderError(message) {
     );
 }
 
-function getNextSectionNumber(card) {
-    const numbers = [...card.querySelectorAll(".section-number")]
-        .map(element => Number.parseInt(element.textContent, 10))
-        .filter(Number.isFinite);
-    const nextNumber = numbers.length ? Math.max(...numbers) + 1 : 1;
-    return String(nextNumber).padStart(2, "0");
-}
-
-function createEffectiveDateSection(dateText) {
-    const section = createElement("section", "policy-section");
-    const number = createElement("span", "section-number", "");
-    const content = createElement("div", "section-content");
-
-    content.appendChild(createElement("h2", "", "시행일"));
-    content.appendChild(createElement("p", "", `본 개인정보처리방침은 ${dateText}부터 시행됩니다.`));
-
-    section.append(number, content);
-    return section;
+function renderPolicyHtml(html) {
+    const template = document.createElement("template");
+    template.innerHTML = html;
+    const allowed = new Set("section span div h2 h3 h4 p ul ol li a table caption thead tbody tfoot tr th td strong em b i br".split(" "));
+    const classes = new Set(["policy-section", "section-content", "section-number", "permission-table", "contact-link"]);
+    function copy(parent, node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+            parent.append(document.createTextNode(node.textContent));
+            return;
+        }
+        if (node.namespaceURI !== "http://www.w3.org/1999/xhtml" || !allowed.has(node.localName)) return;
+        const child = document.createElement(node.localName);
+        child.className = [...node.classList].filter(name => classes.has(name)).join(" ");
+        if (node.localName === "a" && node.hasAttribute("href")) {
+            try {
+                const url = new URL(node.getAttribute("href"), window.location.href);
+                if (["http:", "https:", "mailto:"].includes(url.protocol)) child.href = url.href;
+            } catch {
+                // Keep the text of malformed links.
+            }
+        }
+        if (["td", "th"].includes(node.localName)) {
+            for (const attribute of ["data-label", "colspan", "rowspan", "scope"]) {
+                if (node.hasAttribute(attribute)) child.setAttribute(attribute, node.getAttribute(attribute));
+            }
+        }
+        for (const item of node.childNodes) copy(child, item);
+        parent.append(child);
+    }
+    const fragment = document.createDocumentFragment();
+    for (const node of template.content.childNodes) copy(fragment, node);
+    return fragment;
 }
 
 function renderPrivacyApp(app) {
@@ -62,12 +76,22 @@ function renderPrivacyApp(app) {
     meta.hidden = !metaItems.length;
 
     const card = document.querySelector("#privacy-app-card");
-    card.innerHTML = app.bodyHtml || "";
+    const usesText = app.body_format ? app.body_format === "text" : typeof app.body === "string";
+    if (usesText) {
+        card.replaceChildren(...renderPolicyText(app.body, { preserveNumbers: true }));
+        if (app.updatedAt) {
+            card.append(...renderPolicyText(`# 시행일\n본 개인정보처리방침은 ${app.updatedAt}부터 시행됩니다.`));
+        }
+        return;
+    }
+    card.replaceChildren(renderPolicyHtml(app.bodyHtml || app.body || ""));
 
     if (app.updatedAt) {
-        const effectiveDateSection = createEffectiveDateSection(app.updatedAt);
-        effectiveDateSection.querySelector(".section-number").textContent = getNextSectionNumber(card);
-        card.appendChild(effectiveDateSection);
+        card.append(...renderPolicyText(`# 시행일\n본 개인정보처리방침은 ${app.updatedAt}부터 시행됩니다.`));
+    }
+    for (const section of card.querySelectorAll(":scope > .policy-section")) {
+        section.classList.add("policy-document-section");
+        section.querySelector(":scope > .section-number")?.remove();
     }
 }
 
@@ -81,13 +105,7 @@ async function initPrivacyApp() {
             throw new Error("Privacy app data cannot be loaded from file://. Use a local web server.");
         }
 
-        const response = await fetch("data/app-privacy.json", { cache: "no-store" });
-        if (!response.ok) {
-            throw new Error(`Failed to load app-privacy.json: ${response.status}`);
-        }
-
-        const data = await response.json();
-        const app = (data.apps || []).find(item => item.id === appId);
+        const [app] = await loadPrivacyPolicies(appId);
         if (!app) {
             throw new Error(`Unknown privacy app id: ${appId}`);
         }

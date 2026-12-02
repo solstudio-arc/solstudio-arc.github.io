@@ -117,37 +117,43 @@ body {
     border-bottom: 0;
 }
 
-.account-delete-card {
+.policy-document-card {
     gap: 0;
     padding: 24px 28px;
 }
 
-.policy-section.account-delete-section {
+.policy-section.policy-document-section {
     display: block;
     grid-template-columns: none;
     padding: 22px 0;
 }
 
-.account-delete-section .section-content {
+.policy-document-section .section-content {
     width: 100%;
     max-width: none;
     min-width: 0;
 }
 
-.account-delete-section .section-content h2 {
+.policy-document-section .section-content h2 {
     margin-bottom: 12px;
     font-size: 24px;
     max-width: none;
 }
 
-.account-delete-section .section-content ul,
-.account-delete-section .section-content ol {
-    margin: 14px 0 0;
+.policy-document-section .section-content ul,
+.policy-document-section .section-content ol {
+    gap: 4px;
+    margin: 10px 0;
 }
 
-.account-delete-section .section-content p,
-.account-delete-section .section-content li {
+.policy-document-section .section-content p,
+.policy-document-section .section-content li {
     max-width: none;
+}
+
+.policy-document-section .section-content p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
 .section-number {
@@ -283,6 +289,15 @@ body {
     color: var(--text-light);
     font-size: 14px;
     line-height: 1.45;
+}
+
+.policy-document-link {
+    color: inherit;
+}
+
+.policy-document-link:hover,
+.policy-document-link:focus-visible {
+    text-decoration: underline;
 }
 
 .contact-link {

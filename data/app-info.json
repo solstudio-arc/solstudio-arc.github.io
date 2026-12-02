@@ -12,8 +12,7 @@
       ],
       "icon": "images/icon_paw_tap.png",
       "url": "https://play.google.com/store/apps/details?id=com.solstudio.pawtap&referrer=utm_source%3Dofficial_site",
-      "storeBadge": "images/google-play-badge.png",
-      "patchNotesUrl": "patch-notes.html#pawtap"
+      "storeBadge": "images/google-play-badge.png"
     },
     {
       "id": "shortcut-moa",
@@ -27,8 +26,7 @@
       ],
       "icon": "images/icon_shortcut_moa.png",
       "url": "https://play.google.com/store/apps/details?id=com.solstudio.shortcutmoa&referrer=utm_source%3Dofficial_site",
-      "storeBadge": "images/google-play-badge.png",
-      "patchNotesUrl": "patch-notes.html#shortcut-moa"
+      "storeBadge": "images/google-play-badge.png"
     },
     {
       "id": "paw-memo",
@@ -42,8 +40,7 @@
       ],
       "icon": "images/icon_paw_memo.png",
       "url": "https://play.google.com/store/apps/details?id=com.solstudio.pawmemo&referrer=utm_source%3Dofficial_site",
-      "storeBadge": "images/google-play-badge.png",
-      "patchNotesUrl": "patch-notes.html#paw-memo"
+      "storeBadge": "images/google-play-badge.png"
     },
     {
       "id": "focus-gear",
@@ -57,8 +54,7 @@
       ],
       "icon": "images/icon_focus_gear.png",
       "url": "https://play.google.com/store/apps/details?id=com.solstudio.focus_gear&referrer=utm_source%3Dofficial_site",
-      "storeBadge": "images/google-play-badge.png",
-      "patchNotesUrl": "patch-notes.html#focus-gear"
+      "storeBadge": "images/google-play-badge.png"
     },
     {
       "id": "paw-up",
@@ -72,8 +68,7 @@
       ],
       "icon": "images/icon_paw_up.png",
       "url": "https://play.google.com/store/apps/details?id=com.solstudio.paw_up&referrer=utm_source%3Dofficial_site",
-      "storeBadge": "images/google-play-badge.png",
-      "patchNotesUrl": "patch-notes.html#paw-up"
+      "storeBadge": "images/google-play-badge.png"
     },
     {
       "id": "fake-call",
@@ -87,50 +82,7 @@
       ],
       "icon": "images/icon_fake_call.jpg",
       "url": "https://play.google.com/store/apps/details?id=com.solstudio.fake_call&referrer=utm_source%3Dofficial_site",
-      "storeBadge": "images/google-play-badge.png",
-      "patchNotesUrl": "patch-notes.html#fake-call"
-    }
-  ],
-  "development": [
-    {
-      "id": "ticket-book",
-      "name": "티켓북 - 나의 문화 생활 기록",
-      "category": "Lifestyle",
-      "status": "Test",
-      "date": "2027.01",
-      "description": [
-        "공연/전시/영화 등 여러 가지 활동 이미지를 티켓 프레임으로 정리하는 나만의 문화 생활 기록앱"
-      ],
-      "icon": "images/icon_ticket_book.png",
-      "patchNotesUrl": "patch-notes.html#ticket-book"
-    }
-  ],
-  "rnd": [
-    {
-      "id": "moodwalk",
-      "name": "산책의 온도",
-      "category": "Lifestyle",
-      "status": "R&D",
-      "date": "출시 미정",
-      "description": [
-        "오늘은 어디에 새로운 발도장을 남길까요?",
-        "우리 동네 공원, 둘레길 정보앱"
-      ],
-      "icon": "images/icon_moodwalk.png",
-      "patchNotesUrl": "patch-notes.html#moodwalk"
-    },
-    {
-      "id": "my-yggdrasil",
-      "name": "나의 세계수 정원",
-      "category": "Game",
-      "status": "R&D",
-      "date": "출시 미정",
-      "description": [
-        "방치형 힐링 시뮬레이션 게임",
-        "천천히 머물며 성장하는 작은 세계"
-      ],
-      "icon": "images/icon_world_tree.png",
-      "patchNotesUrl": "patch-notes.html#my-yggdrasil"
+      "storeBadge": "images/google-play-badge.png"
     }
   ]
 }

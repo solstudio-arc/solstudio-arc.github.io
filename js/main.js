@@ -1,21 +1,11 @@
 /* ==========================
-   NAVBAR SCROLL EFFECT
-========================== */
-const navbar = document.querySelector(".navbar");
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 10) {
-        navbar.classList.add("scrolled");
-    } else {
-        navbar.classList.remove("scrolled");
-    }
-});
-
-/* ==========================
    SMOOTH ACTIVE NAV HIGHLIGHT
 ========================== */
 const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".navbar a");
+const navLinks = [...document.querySelectorAll(".navbar nav a")].filter(link =>
+    link.hash && (link.pathname === window.location.pathname ||
+        link.pathname === `${window.location.pathname}index.html`)
+);
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -23,7 +13,7 @@ const observer = new IntersectionObserver((entries) => {
             navLinks.forEach(link => {
                 link.classList.remove("active");
 
-                if (link.getAttribute("href").replace("#", "") === entry.target.id) {
+                if (link.hash.slice(1) === entry.target.id) {
                     link.classList.add("active");
                 }
             });
@@ -109,7 +99,8 @@ function createAppCard(app) {
     titleRow.className = "card-title-row";
     titleRow.appendChild(createTextElement("h3", "", app.name));
 
-    if (app.patchNotesUrl) {
+    if (app.id) {
+        const patchNotesUrl = `patch-notes.html#${encodeURIComponent(app.id)}`;
         const patchLink = document.createElement("span");
         patchLink.className = "patch-note-link";
         patchLink.role = "link";
@@ -118,13 +109,13 @@ function createAppCard(app) {
         patchLink.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
-            window.location.href = app.patchNotesUrl;
+            window.location.href = patchNotesUrl;
         });
         patchLink.addEventListener("keydown", event => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 event.stopPropagation();
-                window.location.href = app.patchNotesUrl;
+                window.location.href = patchNotesUrl;
             }
         });
         titleRow.appendChild(patchLink);
@@ -168,12 +159,16 @@ function createAppCard(app) {
     return card;
 }
 
-async function renderAppLists() {
+async function renderAppLists(isHomepage) {
+    const bundledApps = isHomepage ? loadBundledAppInfo() : null;
+    const liveApps = loadAppInfo();
+    if (isHomepage) {
+        liveApps.catch(() => bundledApps).then(renderStats).catch(console.error);
+    }
+
     try {
-        const appInfo = await loadAppInfo();
-        renderStats(appInfo);
+        const appInfo = await (bundledApps ?? liveApps);
         renderAppCards(appInfo);
-        renderUpdateRoadmap();
     } catch (error) {
         console.error(error);
 
@@ -182,7 +177,7 @@ async function renderAppLists() {
             message.className = "app-load-message";
             message.textContent = window.location.protocol === "file:"
                 ? "앱 정보는 로컬 서버로 열었을 때 표시됩니다."
-                : "앱 정보를 불러오지 못했습니다.";
+                : "앱 정보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
             list.replaceChildren(message);
         });
     }
@@ -193,12 +188,56 @@ async function loadAppInfo() {
         throw new Error("App data cannot be loaded from file://. Use a local web server.");
     }
 
+    const config = await fetch("data/app-api.json", { cache: "no-store" });
+    if (!config.ok) throw new Error(`App API configuration: ${config.status}`);
+    const { url, publishableKey } = await config.json();
+    if (!url || !publishableKey) throw new Error("App API is not configured.");
+    return loadSupabaseAppInfo(url, publishableKey);
+}
+
+async function loadBundledAppInfo() {
     const response = await fetch("data/app-info.json", { cache: "no-store" });
     if (!response.ok) {
         throw new Error(`Failed to load app-info.json: ${response.status}`);
     }
 
     return response.json();
+}
+
+async function loadSupabaseAppInfo(url, publishableKey) {
+    const endpoint = new URL("/rest/v1/catalog_appinfo", url);
+    endpoint.searchParams.set("select", "slug,name,group,category,status,date,description,icon,url,store_badge");
+    endpoint.searchParams.set("order", "group.asc,position.asc,slug.asc");
+    const response = await fetch(endpoint, {
+        headers: { apikey: publishableKey },
+        signal: AbortSignal.timeout(4000)
+    });
+    if (!response.ok) {
+        throw new Error(`Failed to load Supabase app data: ${response.status}`);
+    }
+
+    const rows = await response.json();
+    const groups = { released: [], development: [], rnd: [] };
+    if (!Array.isArray(rows)) {
+        throw new Error("Unexpected Supabase app data.");
+    }
+    for (const row of rows) {
+        if (!Object.hasOwn(groups, row.group) || typeof row.slug !== "string" || typeof row.name !== "string") {
+            throw new Error("Unexpected Supabase app record.");
+        }
+        groups[row.group].push({
+            id: row.slug,
+            name: row.name,
+            category: row.category,
+            status: row.status,
+            date: row.date,
+            description: (row.description || "").split(/\r?\n/).filter(Boolean),
+            icon: row.icon,
+            url: row.url,
+            storeBadge: row.store_badge
+        });
+    }
+    return groups;
 }
 
 function getAppStats(appInfo) {
@@ -231,13 +270,30 @@ function renderAppCards(appInfo) {
     });
 }
 
-async function loadPatchNotes() {
-    const response = await fetch("data/patch-notes.json", { cache: "no-store" });
-    if (!response.ok) {
-        throw new Error(`Failed to load patch-notes.json: ${response.status}`);
+async function loadRoadmapData() {
+    const config = await fetch("data/app-api.json", { cache: "no-store" });
+    if (!config.ok) throw new Error(`App API configuration: ${config.status}`);
+    const { url, publishableKey } = await config.json();
+    if (!url || !publishableKey) throw new Error("App API is not configured.");
+    const endpoint = new URL("/rest/v1/public_roadmap_notes", url);
+    endpoint.searchParams.set("order", "note_id.desc");
+    const response = await fetch(endpoint, {
+        headers: { apikey: publishableKey },
+        signal: AbortSignal.timeout(4000)
+    });
+    if (!response.ok) throw new Error(`Roadmap API: ${response.status}`);
+    const rows = await response.json();
+    if (!Array.isArray(rows)) throw new Error("Unexpected roadmap API response.");
+    const apps = new Map();
+    for (const row of rows) {
+        if (!apps.has(row.app_slug)) {
+            apps.set(row.app_slug, {
+                id: row.app_slug, name: row.app_name, icon: row.app_icon, notes: []
+            });
+        }
+        apps.get(row.app_slug).notes.push(row);
     }
-
-    return response.json();
+    return { apps: [...apps.values()] };
 }
 
 function parsePatchDate(dateText) {
@@ -276,6 +332,7 @@ function getRoadmapProgress(noteDate, planned) {
 
 function getRoadmapItems(patchData) {
     const items = (patchData.apps || [])
+        .filter(app => app.id !== "notice")
         .map(app => (app.notes || [])
             .filter(note => note.draft !== true && note.type !== "creator")
             .map(note => {
@@ -313,7 +370,7 @@ function getRoadmapItems(patchData) {
 function createRoadmapItem(item) {
     const link = document.createElement("a");
     link.className = "roadmap-item";
-    link.href = `patch-notes.html#${item.app.id}`;
+    link.href = `patch-notes.html?${new URLSearchParams({ post: item.note.note_id, from: item.app.id })}`;
 
     const appCell = document.createElement("div");
     appCell.className = "roadmap-app";
@@ -363,7 +420,7 @@ async function renderUpdateRoadmap() {
     }
 
     try {
-        const patchData = await loadPatchNotes();
+        const patchData = await loadRoadmapData();
         const items = getRoadmapItems(patchData);
 
         if (!items.length) {
@@ -462,4 +519,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-renderAppLists().finally(observeFadeElements);
+const isHomepage = Boolean(document.querySelector(".hero"));
+const movedPage = isHomepage && { "#roadmap": "roadmap.html", "#contact": "channels.html" }[window.location.hash];
+if (movedPage) {
+    window.location.replace(movedPage);
+} else if (updateRoadmap) {
+    renderUpdateRoadmap().finally(observeFadeElements);
+} else if (appLists.length > 0) {
+    renderAppLists(isHomepage).finally(observeFadeElements);
+}

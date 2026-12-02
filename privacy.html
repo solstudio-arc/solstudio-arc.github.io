@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SoL Studio 개인정보 처리방침</title>
+  <title>SoL Studio 앱 정책</title>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/privacy.css?v=20261006-2">
+  <link rel="stylesheet" href="css/privacy.css?v=20261126-1">
 </head>
 
 <body>
@@ -17,17 +17,12 @@
       <a class="studio-kicker" href="index.html">SoL Studio</a>
 
       <div>
-        <h1>개인정보 처리방침</h1>
+        <h1>앱 정책</h1>
         <p class="policy-summary">
-          SoL Studio는 앱별 기능에 필요한 최소한의 정보만 처리하며, 각 앱의 데이터 처리 방식과 권한 사용 내역을 별도 개인정보처리방침으로 안내합니다.
+          SoL Studio의 앱별 개인정보처리방침과 결제 및 환불 안내를 확인할 수 있습니다.
         </p>
       </div>
 
-      <div class="policy-meta" aria-label="정책 요약">
-        <span class="meta-chip">앱별 상세 방침 제공</span>
-        <span class="meta-chip">최소 정보 처리</span>
-        <span class="meta-chip">Google AdMob 사용 가능</span>
-      </div>
     </header>
 
     <article class="policy-card">
@@ -47,13 +42,13 @@
       <section class="policy-section">
         <span class="section-number">02</span>
         <div class="section-content">
-          <h2>앱별 개인정보처리방침</h2>
+          <h2>앱별 정책</h2>
           <p>
-            각 앱의 계정 사용 여부, 기기 권한, 광고 SDK, 로컬 저장 정보는 아래 상세 페이지에서 확인할 수 있습니다.
+            앱을 선택하면 해당 앱의 정책 문서를 확인할 수 있습니다.
           </p>
 
           <div id="privacy-app-list" class="app-list" aria-live="polite">
-            <p>앱별 개인정보처리방침을 불러오는 중입니다.</p>
+            <p>앱별 정책을 불러오는 중입니다.</p>
           </div>
         </div>
       </section>
@@ -72,6 +67,23 @@
       </section>
     </article>
   </main>
-  <script src="js/privacy-list.js?v=20261028-1"></script>
+  <template id="app-policy-template">
+    <header class="policy-hero">
+      <a class="studio-kicker" href="index.html">SoL Studio</a>
+      <div class="app-kicker" id="app-policy-app" hidden>
+        <img class="app-icon" id="app-policy-icon" alt="">
+        <span id="app-policy-name"></span>
+      </div>
+      <h1>앱 정책</h1>
+      <p><a class="contact-link" href="privacy.html">앱 정책 목록</a></p>
+    </header>
+    <article id="app-policy-documents" class="policy-card" aria-live="polite">
+      <p>정책 문서를 불러오는 중입니다.</p>
+    </article>
+  </template>
+  <script src="js/account-delete-data.js?v=1"></script>
+  <script src="js/privacy-data.js?v=1"></script>
+  <script src="js/app-policy.js?v=20261126-6"></script>
+  <script src="js/privacy-list.js?v=20261126-3"></script>
 </body>
 </html>

@@ -1,54 +1,8 @@
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at top left, rgba(67, 116, 217, .12), transparent 34rem),
-        linear-gradient(180deg, #ffffff 0%, var(--background) 52%, #eef3fb 100%);
-}
-
-.patch-page {
-    width: min(100% - 40px, 980px);
-    margin: 0 auto;
-    padding: 56px 0 72px;
-}
-
-.patch-hero {
-    display: grid;
-    gap: 18px;
-    padding: 34px;
-    margin-bottom: 22px;
-    background: rgba(255, 255, 255, .82);
-    border: 1px solid rgba(255, 255, 255, .86);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(18px);
-}
-
-.patch-kicker {
-    color: var(--primary-dark);
-    font-weight: 800;
-    text-decoration: none;
-    width: max-content;
-}
-
-.patch-kicker:hover,
-.patch-kicker:focus-visible {
-    color: var(--primary);
-}
-
-.patch-hero h1 {
-    font-size: clamp(32px, 5vw, 50px);
-    line-height: 1.15;
-}
-
-.patch-hero p {
-    max-width: 720px;
-    font-size: 17px;
-}
-
 .patch-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    margin-bottom: 22px;
 }
 
 .patch-filter {
@@ -160,6 +114,42 @@ body {
     line-height: 1.35;
 }
 
+.patch-content .patch-summary {
+    margin-top: -6px;
+    color: var(--text);
+    font-weight: 700;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.patch-card:has(.patch-detail-link) {
+    position: relative;
+}
+
+.patch-detail-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.patch-detail-link:hover,
+.patch-detail-link:focus-visible,
+.patch-back-link:hover,
+.patch-back-link:focus-visible {
+    text-decoration: underline;
+}
+
+.patch-back-link {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.patch-content .patch-list-app-name {
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
 .patch-change-list {
     display: grid;
     gap: 8px;
@@ -210,20 +200,7 @@ body {
     border-radius: var(--radius-sm);
 }
 
-.back-link {
-    display: inline-flex;
-    width: max-content;
-    color: var(--primary-dark);
-    font-weight: 800;
-}
-
 @media (max-width: 640px) {
-    .patch-page {
-        width: min(100% - 28px, 980px);
-        padding: 32px 0 48px;
-    }
-
-    .patch-hero,
     .patch-card {
         padding: 22px;
     }

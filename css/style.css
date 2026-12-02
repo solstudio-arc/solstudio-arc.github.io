@@ -1,12 +1,12 @@
 @import url("variables.css");
-@import url("hero.css");
+@import url("hero.css?v=20261202-2");
 @import url("section.css");
 @import url("app-card.css");
 @import url("roadmap.css");
 @import url("badge.css");
-@import url("footer.css");
+@import url("footer.css?v=20261202-1");
 @import url("animation.css");
-@import url("responsive.css");
+@import url("responsive.css?v=20261202-2");
 
 /* ==========================
    RESET
@@ -38,6 +38,21 @@ body{
 .container{
     width:min(100% - 48px, var(--container));
     margin:auto;
+}
+
+.navbar ~ main.container{
+    padding-top:56px;
+}
+
+.navbar ~ main.container > :is(.hero, .section):first-child{
+    margin-top:0;
+    padding-top:0;
+}
+
+@media (max-width:700px){
+    .navbar ~ main.container{
+        padding-top:32px;
+    }
 }
 
 /* ==========================
@@ -91,13 +106,13 @@ img{
 ========================== */
 .navbar{
     position:sticky;
-    top:18px;
+    top:10px;
     z-index:1000;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding: 16px 24px;
-    margin: 20px 20px 0 20px;
+    padding: 12px 24px;
+    margin: 10px 20px 0;
     background:rgba(255,255,255,.75);
     backdrop-filter:blur(16px);
     border:1px solid rgba(255,255,255,.5);
@@ -134,11 +149,13 @@ img{
     transition:.25s;
 }
 
-.navbar a:hover{
+.navbar a:hover,
+.navbar a[aria-current="page"]{
     color:var(--primary);
 }
 
-.navbar a:hover::after{
+.navbar a:hover::after,
+.navbar a[aria-current="page"]::after{
     width:100%;
 }
 
