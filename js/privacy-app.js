@@ -25,7 +25,7 @@ function renderPrivacyApp(app) {
     const kicker = document.querySelector("#privacy-app-kicker");
     const icon = document.querySelector("#privacy-app-icon");
     icon.src = app.icon;
-    icon.alt = app.iconAlt || `${app.name} 앱 아이콘`;
+    icon.alt = `${app.name} 앱 아이콘`;
 
     document.querySelector("#privacy-app-name").textContent = app.name;
     kicker.hidden = false;

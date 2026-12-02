@@ -34,7 +34,7 @@ async function loadAppPolicy() {
         document.title = `${app.name} 앱 정책 | SoL Studio`;
         const icon = document.querySelector("#app-policy-icon");
         icon.src = app.icon;
-        icon.alt = app.iconAlt || `${app.name} 앱 아이콘`;
+        icon.alt = `${app.name} 앱 아이콘`;
         document.querySelector("#app-policy-name").textContent = app.name;
         document.querySelector("#app-policy-app").hidden = false;
 

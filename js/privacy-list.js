@@ -11,7 +11,7 @@ async function initPrivacyList() {
 
             const icon = document.createElement("img");
             icon.src = app.icon;
-            icon.alt = app.iconAlt || `${app.name} 앱 아이콘`;
+            icon.alt = `${app.name} 앱 아이콘`;
 
             const content = document.createElement("span");
             const name = document.createElement("strong");

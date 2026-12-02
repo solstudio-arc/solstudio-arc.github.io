@@ -18,7 +18,7 @@ function renderAccountDelete(app) {
 
     const icon = document.querySelector("#account-delete-icon");
     icon.src = app.icon;
-    icon.alt = app.iconAlt || `${app.name} 앱 아이콘`;
+    icon.alt = `${app.name} 앱 아이콘`;
 
     document.querySelector("#account-delete-name").textContent = app.name;
     document.querySelector("#account-delete-kicker").hidden = false;

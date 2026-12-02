@@ -10,7 +10,7 @@ async function loadPrivacyPolicies(id) {
                 if (id) {
                     endpoint.searchParams.set("id", `eq.${id}`);
                 } else {
-                    endpoint.searchParams.set("select", "id,name,icon,iconAlt,chips");
+                    endpoint.searchParams.set("select", "id,name,icon,chips");
                 }
                 const response = await fetch(endpoint, {
                     headers: { apikey: publishableKey },
