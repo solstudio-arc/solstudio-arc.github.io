@@ -300,6 +300,34 @@ body {
     text-decoration: underline;
 }
 
+.policy-markdown a {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.policy-markdown-table {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.policy-markdown-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.policy-markdown-table th,
+.policy-markdown-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.policy-markdown-table th {
+    background: var(--primary-light);
+}
+
 .contact-link {
     color: var(--primary-dark);
     font-weight: 800;

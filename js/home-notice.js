@@ -29,11 +29,10 @@ async function showHomeNotice() {
 
         dialog.querySelector("#home-notice-title").textContent = notice.title;
         const preview = dialog.querySelector("#home-notice-preview");
-        const paragraphs = notice.body_text?.trim()
-            ? notice.body_text.trim().split(/\r?\n\s*\r?\n/)
-            : (notice.changes || [])
-                .map(change => typeof change === "string" ? change : change.text)
-                .filter(Boolean);
+        const contents = (notice.contents ?? notice.body_text)?.trim();
+        const paragraphs = contents
+            ? contents.split(/\r?\n\s*\r?\n/)
+            : [];
         const previewParagraphCount = 3;
         const excerpt = paragraphs.slice(0, previewParagraphCount).join("\n\n");
         const limit = 200;

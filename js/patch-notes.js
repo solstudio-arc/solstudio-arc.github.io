@@ -13,14 +13,6 @@ function createElement(tagName, className, text) {
     return element;
 }
 
-function getChangeText(change) {
-    return typeof change === "string" ? change : change.text;
-}
-
-function getChangeChildren(change) {
-    return typeof change === "string" ? [] : change.children || [];
-}
-
 function getPublishedNotes(app) {
     return (app.notes || []).filter(note =>
         note.draft !== true && (getNoteType(note) === "notice") === (app.id === noticeId)
@@ -49,22 +41,6 @@ function getSpecialNoteMeta(note) {
     }
 
     return null;
-}
-
-function createChangeList(changes, depth = 0) {
-    const list = createElement("ul", depth > 0 ? "patch-change-list nested" : "patch-change-list");
-    list.replaceChildren(...(changes || []).map(change => {
-        const item = createElement("li", "");
-        item.appendChild(createElement("span", "patch-change-text", getChangeText(change)));
-
-        const children = getChangeChildren(change);
-        if (children.length) {
-            item.appendChild(createChangeList(children, depth + 1));
-        }
-
-        return item;
-    }));
-    return list;
 }
 
 function getInitialFilter() {
@@ -136,8 +112,6 @@ function createPatchCard(app, note, detailUrl) {
     }
     if (bodyText) {
         content.appendChild(createElement("p", "notice-text", bodyText));
-    } else if (isNotice) {
-        content.appendChild(createNoticeBody(note.changes));
     } else if (specialNote) {
         const body = createElement("div", "creator-note-body");
         const paragraphs = (note.summary || "")
@@ -146,9 +120,6 @@ function createPatchCard(app, note, detailUrl) {
             .filter(Boolean);
         body.replaceChildren(...paragraphs.map(paragraph => createElement("p", "", paragraph)));
         content.appendChild(body);
-
-    } else {
-        content.appendChild(createChangeList(note.changes));
     }
 
     if (typeof note.url === "string" && /^https?:\/\//i.test(note.url)) {
@@ -162,20 +133,6 @@ function createPatchCard(app, note, detailUrl) {
     card.id = isNotice ? (note.id ? `notice-db-${note.id}` : `notice-${note.date}`) : app.id;
     card.appendChild(content);
     return card;
-}
-
-function createNoticeBody(changes) {
-    const body = createElement("div", "creator-note-body");
-    for (const change of changes || []) {
-        body.appendChild(createElement("p", "notice-text", getChangeText(change)));
-        const children = getChangeChildren(change);
-        if (children.length) {
-            const group = createNoticeBody(children);
-            group.classList.add("notice-group");
-            body.appendChild(group);
-        }
-    }
-    return body;
 }
 
 function getNoteTimestamp(note) {

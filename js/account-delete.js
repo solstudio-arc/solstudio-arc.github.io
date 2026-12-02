@@ -27,7 +27,7 @@ function renderAccountDelete(app) {
     summary.hidden = !app.summary;
 
     const card = document.querySelector("#account-delete-card");
-    const renderedSections = renderPolicyText(app.body);
+    const renderedSections = renderPolicyMarkdown(app.contents ?? app.body);
 
     if (app.updatedAt && renderedSections.length) {
         const lastContent = renderedSections[renderedSections.length - 1].querySelector(".section-content");
