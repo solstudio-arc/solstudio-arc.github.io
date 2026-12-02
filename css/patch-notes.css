@@ -46,10 +46,6 @@
     overflow-wrap: anywhere;
 }
 
-.notice-group {
-    padding-inline-start: 1em;
-}
-
 .creator-note-link {
     width: max-content;
     color: var(--primary-dark);
@@ -148,47 +144,6 @@
     color: var(--text-light);
     font-size: 14px;
     font-weight: 600;
-}
-
-.patch-change-list {
-    display: grid;
-    gap: 8px;
-    padding-left: 0;
-    list-style: none;
-}
-
-.patch-change-list.nested {
-    gap: 6px;
-    margin-top: 8px;
-    padding-left: 16px;
-}
-
-.patch-change-list li {
-    position: relative;
-    padding-left: 20px;
-    color: var(--text-light);
-}
-
-.patch-change-list li::before {
-    content: "";
-    position: absolute;
-    top: .72em;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    background: var(--primary);
-    border-radius: 50%;
-}
-
-.patch-change-list.nested li::before {
-    width: 5px;
-    height: 5px;
-    background: #6799FF;
-}
-
-.patch-change-text {
-    display: block;
-    line-height: 1.65;
 }
 
 .patch-load-message {
